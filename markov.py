@@ -27,8 +27,9 @@ def create_P(h: float, N: int, M: int, C: int):
     next_start = next_start + M
     
     # handling MH
-    for j in range(next_start, next_start+C):
-        P[N+M, j] = h/C
+    P[N + M, :] = 0
+    for j in range(next_start, next_start + C):
+        P[N + M, j] = 1 / C
 
     # adding card nodes
     for i in range(next_start, next_start+C):
