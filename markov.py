@@ -54,6 +54,12 @@ def create_A_and_b(P, N, M, C):
 
     return A, b
 
+# Usage: python markov.py <h> <N> <M> <C>
+# h is the probability the coin lands on heads
+# N is the number of tails required to lose 
+# M is the number of heads required to draw a card
+# C is the size of the deck of cards you are trying to draw the Cth card from
+
 # Example Usage: python3 markov.py 0.5 2 3 4
 
 if len(sys.argv) < 4:
