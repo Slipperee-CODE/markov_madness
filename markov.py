@@ -59,8 +59,13 @@ if len(sys.argv) < 4:
     sys.exit(1)
 
 h, N, M, C = sys.argv[1:5]
+h, N, M, C = float(h), int(N), int(M), int(C)
+assert h >= 0 and h <= 1, "h must be between 0 and 1"
+assert N >= 1, "N must be >= 1"
+assert M >= 1, "M must be >= 1"
+assert C >= 1, "C must be >= 1"
 
-P, params = create_P(float(h), int(N), int(M), int(C))
+P, params = create_P(h, N, M, C )
 A, b = create_A_and_b(P, *params)
 x = np.linalg.solve(A, b)
 
