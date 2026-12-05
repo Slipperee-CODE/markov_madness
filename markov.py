@@ -73,4 +73,4 @@ x = np.linalg.solve(A, b)
 # print(f"{A=}")
 # print(f"{b=}")
 
-print(f"The probability that you reach C before NT from S is {x[0]}") # the probability that you reach C before NT from S
+print(f"The probability that you reach C before NT from S is {x[0]}")
