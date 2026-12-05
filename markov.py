@@ -28,7 +28,7 @@ def create_P(h: float, N: int, M: int, C: int):
     
     # handling MH
     for j in range(next_start, next_start+C):
-        P[N+M, j] = 1/C
+        P[N+M, j] = h/C
 
     # adding card nodes
     for i in range(next_start, next_start+C):
@@ -38,14 +38,15 @@ def create_P(h: float, N: int, M: int, C: int):
 
 def create_A_and_b(P, N, M, C):
     A = P.copy()
+
+    for i in range(P.shape[0]-1):
+        A[i, i] = -1
+
     A[N, :] = 0
     A[N, N] = 1
 
     A[N+M+C, :] = 0
     A[N+M+C, N+M+C] = 1
-
-    for i in range(P.shape[0]-1):
-        A[i, i] = -1
 
     b = np.zeros(P.shape[0])
     b[N+M+C] = 1
@@ -67,7 +68,7 @@ assert C >= 1, "C must be >= 1"
 
 P, params = create_P(h, N, M, C )
 A, b = create_A_and_b(P, *params)
-x = np.linalg.solve(A, b)
+x, _, _, _ = np.linalg.lstsq(A, b, rcond=None)
 
 # print(f"{P=}")
 # print(f"{A=}")
